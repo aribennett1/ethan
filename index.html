@@ -38,7 +38,16 @@
     const caption = document.getElementById('caption');
     const previous = document.getElementById('previous');
     const next = document.getElementById('next');
+    const preloaded = new Map();
     let index = 0;
+
+    function preload(position) {
+      if (position < 0 || position >= photos.length || preloaded.has(position)) return;
+      const image = new Image();
+      image.src = 'pics/' + encodeURIComponent(photos[position]);
+      preloaded.set(position, image);
+      image.decode().catch(() => preloaded.delete(position));
+    }
 
     function showPhoto(step = 0) {
       index = Math.max(0, Math.min(photos.length - 1, index + step));
@@ -47,6 +56,8 @@
       caption.textContent = `${photos[index]} · ${index + 1} / ${photos.length}`;
       previous.disabled = index === 0;
       next.disabled = index === photos.length - 1;
+      preload(index + 1);
+      preload(index - 1);
     }
 
     previous.addEventListener('click', () => showPhoto(-1));
