@@ -18,7 +18,7 @@ In accordance with DRY principles, we have opted to maintain a single physical i
 |---|---|---|
 | v1 | Slack | Accidentally became aware of work. |
 | v2 | Email / Google Drive | Chrome's default Google account was disabled, breaking image previews. |
-| v3 | Custom Chrome extension | Fixed image previews but introduced a regression in page navigation. |
+| v3 | [Custom Chrome extension](https://github.com/aribennett1/google-drive-multi-account-fix) | Fixed image previews but introduced a regression in page navigation. |
 | v4 | GitHub Pages | Naturally. |
 
 At no point was purchasing another copy of the sefer considered a viable architectural solution.
