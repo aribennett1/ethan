@@ -12,6 +12,9 @@ Ethan owns Michtav Eliyahu. I do not.
 
 In accordance with DRY principles, we have opted to maintain a single physical instance of the sefer.
 
+> **Ethan:** lol dry is not the reason.. more like cheap
+
+
 ## Architectural Evolution
 
 | Version | Architecture | Reason for deprecation |
@@ -41,6 +44,8 @@ At no point was purchasing another copy of the sefer considered a viable archite
 - Vanilla JavaScript
 - GitHub Pages
 - Ethan
+
+> **Ethan:** i'm part of the tech stack lol
 
 Ethan serves as the upstream content provider and represents a known single point of failure.
 
@@ -72,4 +77,10 @@ Engineering time spent achieving those ten minutes is deliberately excluded from
 
 - [ ] Learn the next page.
 - [ ] Resist the urge to automate Ethan.
+
+> **Ethan:** resist the urge to automate ethan???
+
 - [ ] Learn mussar about the amount of time spent engineering a solution to learning mussar.
+
+> **Ethan:** oy
+
