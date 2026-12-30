@@ -39,7 +39,14 @@
     const previous = document.getElementById('previous');
     const next = document.getElementById('next');
     const preloaded = new Map();
+    const lastPhotoKey = 'photos.lastOpenedFile';
     let index = 0;
+    try {
+      const savedIndex = photos.indexOf(localStorage.getItem(lastPhotoKey));
+      if (savedIndex !== -1) index = savedIndex;
+    } catch {
+      // Keep the default photo when browser storage is unavailable.
+    }
 
     function preload(position) {
       if (position < 0 || position >= photos.length || preloaded.has(position)) return;
@@ -56,10 +63,21 @@
       caption.textContent = `${photos[index]} · ${index + 1} / ${photos.length}`;
       previous.disabled = index === 0;
       next.disabled = index === photos.length - 1;
+      try {
+        localStorage.setItem(lastPhotoKey, photos[index]);
+      } catch {
+        // Photo navigation still works when browser storage is unavailable.
+      }
       preload(index + 1);
       preload(index - 1);
     }
 
+    photo.addEventListener('error', () => {
+      if (index !== 0) {
+        index = 0;
+        showPhoto();
+      }
+    });
     previous.addEventListener('click', () => showPhoto(-1));
     next.addEventListener('click', () => showPhoto(1));
     document.addEventListener('keydown', (event) => {
